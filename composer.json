@@ -1,11 +1,10 @@
 {
-    "name": "asantibanez/livewire-calendar",
-    "description": "Laravel Livewire calendar component",
+    "name": "wa/livewire-calendar",
+    "description": "Laravel Livewire calendar component FORKED",
     "keywords": [
-        "asantibanez",
         "livewire-calendar"
     ],
-    "homepage": "https://github.com/asantibanez/livewire-calendar",
+    "homepage": "https://github.com/Wa/livewire-calendar",
     "license": "MIT",
     "type": "library",
     "authors": [
@@ -26,12 +25,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Asantibanez\\LivewireCalendar\\": "src"
+            "Wa\\LivewireCalendar\\": "src"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Asantibanez\\LivewireCalendar\\Tests\\": "tests"
+            "Wa\\LivewireCalendar\\Tests\\": "tests"
         }
     },
     "scripts": {
@@ -45,10 +44,10 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Asantibanez\\LivewireCalendar\\LivewireCalendarServiceProvider"
+                "Wa\\LivewireCalendar\\LivewireCalendarServiceProvider"
             ],
             "aliases": {
-                "LivewireCalendar": "Asantibanez\\LivewireCalendar\\LivewireCalendarFacade"
+                "LivewireCalendar": "Wa\\LivewireCalendar\\LivewireCalendarFacade"
             }
         }
     }

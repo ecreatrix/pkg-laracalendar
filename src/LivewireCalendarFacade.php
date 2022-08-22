@@ -1,21 +1,19 @@
 <?php
 
-namespace Asantibanez\LivewireCalendar;
+namespace Wa\LivewireCalendar;
 
 use Illuminate\Support\Facades\Facade;
 
 /**
- * @see \Asantibanez\LivewireCalendar\Skeleton\SkeletonClass
+ * @see \Wa\LivewireCalendar\Skeleton\SkeletonClass
  */
-class LivewireCalendarFacade extends Facade
-{
+class LivewireCalendarFacade extends Facade {
     /**
      * Get the registered name of the component.
      *
      * @return string
      */
-    protected static function getFacadeAccessor()
-    {
+    protected static function getFacadeAccessor() {
         return 'livewire-calendar';
     }
 }

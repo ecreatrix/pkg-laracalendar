@@ -1,26 +1,24 @@
 <?php
 
-namespace Asantibanez\LivewireCalendar;
+namespace Wa\LivewireCalendar;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 
-class LivewireCalendarServiceProvider extends ServiceProvider
-{
+class LivewireCalendarServiceProvider extends ServiceProvider {
     /**
      * Bootstrap the application services.
      */
-    public function boot()
-    {
-        $this->loadViewsFrom(__DIR__.'/../resources/views', 'livewire-calendar');
+    public function boot() {
+        $this->loadViewsFrom( __DIR__ . '/../resources/views', 'livewire-calendar' );
 
-        if ($this->app->runningInConsole()) {
-            $this->publishes([
-                __DIR__.'/../resources/views' => $this->app->resourcePath('views/vendor/livewire-calendar'),
-            ], 'livewire-calendar');
+        if ( $this->app->runningInConsole() ) {
+            $this->publishes( [
+                __DIR__ . '/../resources/views' => $this->app->resourcePath( 'views/vendor/livewire-calendar' ),
+            ], 'livewire-calendar' );
         }
 
-        Blade::directive('livewireCalendarScripts', function () {
+        Blade::directive( 'livewireCalendarScripts', function () {
             return <<<'HTML'
             <script>
                 function onLivewireCalendarEventDragStart(event, eventId) {
@@ -61,6 +59,6 @@ class LivewireCalendarServiceProvider extends ServiceProvider
                 }
             </script>
 HTML;
-        });
+        } );
     }
 }
