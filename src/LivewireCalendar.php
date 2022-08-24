@@ -58,6 +58,8 @@ class LivewireCalendar extends Component {
 
     public $gridStartsAt;
 
+    public $month;
+
     public $pollAction;
 
     public $pollMillis;
@@ -73,6 +75,10 @@ class LivewireCalendar extends Component {
         'endsAt'       => 'date',
         'gridStartsAt' => 'date',
         'gridEndsAt'   => 'date',
+    ];
+
+    protected $listeners = [
+        'refreshCalendar' => 'mount',
     ];
 
     public function afterMount( $extras = [] ) {
@@ -100,11 +106,15 @@ class LivewireCalendar extends Component {
         $this->endsAt   = $this->startsAt->clone()->endOfMonth()->startOfDay();
 
         $this->calculateGridStartsEnds();
+
+        $this->month = Carbon::now()->format( 'F' );
     }
 
     public function goToNextMonth() {
         $this->startsAt->addMonthNoOverflow();
         $this->endsAt->addMonthNoOverflow();
+
+        $this->month = $this->startsAt->format( 'F' );
 
         $this->calculateGridStartsEnds();
     }
@@ -113,6 +123,9 @@ class LivewireCalendar extends Component {
         $this->startsAt->subMonthNoOverflow();
         $this->endsAt->subMonthNoOverflow();
 
+        $this->month = $this->startsAt->format( 'F' );
+
+        clock( 'previous' );
         $this->calculateGridStartsEnds();
     }
 
@@ -179,11 +192,12 @@ class LivewireCalendar extends Component {
         $this->setupPoll( $pollMillis, $pollAction );
 
         $this->dragAndDropEnabled = $dragAndDropEnabled;
-        $this->dragAndDropClasses = $dragAndDropClasses ?? 'border border-blue-400 border-4';
+        $this->dragAndDropClasses = $dragAndDropClasses ?? 'border border-primary border-1';
 
         $this->dayClickEnabled   = $dayClickEnabled;
         $this->eventClickEnabled = $eventClickEnabled;
 
+        $this->month = Carbon::now()->format( 'F' );
         $this->afterMount( $extras );
     }
 
@@ -195,7 +209,7 @@ class LivewireCalendar extends Component {
         //
     }
 
-    public function onEventDropped( $eventId, $year, $month, $day ) {
+    public function onEventDropped( $eventId, $dateString, $year, $month, $day ) {
         //
     }
 
@@ -215,6 +229,9 @@ class LivewireCalendar extends Component {
                     return $this->getEventsForDay( $day, $events );
                 },
             ] );
+    }
+
+    public function setCalendarStart() {
     }
 
     public function setupPoll( $pollMillis, $pollAction ) {

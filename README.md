@@ -119,7 +119,7 @@ This will render a calendar grid.
 
 ![example](https://github.com/asantibanez/livewire-calendar/raw/master/example.png)
 
-By default, the component will render the current month. If you Want to change the
+By default, the component will render the current month. If you want to change the
 starting month, you can set the `year` and `month` props.
 
  Example
@@ -139,7 +139,7 @@ You must include them after `@livewireScripts`
 @livewireCalendarScripts
 ``` 
 
-The component has 3 public methods that can help navigate forWard and backWard through months: 
+The component has 3 public methods that can help navigate forward and backward through months: 
 - `goToPreviousMonth`
 - `goToNextMonth` 
 - `goToCurrentMonth`
@@ -218,13 +218,13 @@ public function onDayClick($year, $month, $day)
 public function onEventClick($eventId)
 {
     // This event is triggered when an event card is clicked
-    // You will be given the event id that Was clicked 
+    // You will be given the event id that was clicked 
 }
 
 public function onEventDropped($eventId, $year, $month, $day)
 {
     // This event will fire when an event is dragged and dropped into another calendar day
-    // You will get the event id, year, month and day where it Was dragged to
+    // You will get the event id, year, month and day where it was dragged to
 }
 ```
 

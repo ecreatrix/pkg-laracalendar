@@ -55,7 +55,7 @@ class LivewireCalendarServiceProvider extends ServiceProvider {
 
                     const eventId = event.dataTransfer.getData('id');
 
-                    window.Livewire.find(componentId).call('onEventDropped', eventId, year, month, day);
+                    window.Livewire.components.findComponent(componentId).call('onEventDropped', eventId, dateString, year, month, day);
                 }
             </script>
 HTML;

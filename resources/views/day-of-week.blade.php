@@ -1,8 +1,8 @@
-<div class="flex-1 h-12 border -mt-px -ml-px flex items-center justify-center bg-indigo-100 text-gray-900"
+<div class="d-flex col border -mt-px -ms-px d-flex items-center justify-center bg-indigo-100 weekday"
      style="min-width: 10rem;">
 
-    <p class="text-sm">
+    <span class="fs-sm my-1">
         {{ $day->format('l') }}
-    </p>
+    </span>
 
 </div>
