@@ -12,6 +12,10 @@ class LivewireCalendarServiceProvider extends ServiceProvider {
     public function boot() {
         $this->loadViewsFrom( __DIR__ . '/../resources/views', 'livewire-calendar' );
 
+        $this->publishes( [
+            __DIR__ . '/../config/config.php' => config_path( 'laracalendar.php' ),
+        ], 'config' );
+
         if ( $this->app->runningInConsole() ) {
             $this->publishes( [
                 __DIR__ . '/../resources/views' => $this->app->resourcePath( 'views/vendor/livewire-calendar' ),
@@ -60,5 +64,11 @@ class LivewireCalendarServiceProvider extends ServiceProvider {
             </script>
 HTML;
         } );
+    }
+
+    public function register() {
+        $this->mergeConfigFrom(
+            __DIR__ . '/../config/laracalendar.php', 'laracalendar'
+        );
     }
 }
