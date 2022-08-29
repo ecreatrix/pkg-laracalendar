@@ -13,7 +13,7 @@ class LivewireCalendarServiceProvider extends ServiceProvider {
         $this->loadViewsFrom( __DIR__ . '/../resources/views', 'livewire-calendar' );
 
         $this->publishes( [
-            __DIR__ . '/../config/config.php' => config_path( 'laracalendar.php' ),
+            __DIR__ . '/../config/laracalendar.php' => config_path( 'laracalendar.php' ),
         ], 'config' );
 
         if ( $this->app->runningInConsole() ) {
