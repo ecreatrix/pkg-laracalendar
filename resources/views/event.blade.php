@@ -2,7 +2,7 @@
     @if($eventClickEnabled)
         wire:click.stop="onEventClick('{{ $event['id']  }}')"
     @endif
-    class="event bg-white rounded border py-2 px-3 cursor-pointer">
+    class="{{ Wa\LivewireCalendar\LivewireCalendarHelpers::event_class($event)  }}">
 
     <p class="fs-sm">
         {{ $event['title'] }}

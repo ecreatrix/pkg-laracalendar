@@ -96,10 +96,10 @@ class LivewireCalendar extends Component {
 
     public function getEventsForDay( $day, Collection $events ): Collection{
         session()->flash( 'updated-calendar', true );
-        return $events
-            ->filter( function ( $event ) use ( $day ) {
-                return Carbon::parse( $event['date'] )->isSameDay( $day );
-            } );
+
+        return $events->filter( function ( $event ) use ( $day ) {
+            return Carbon::parse( $event['date'] )->isSameDay( $day );
+        } );
     }
 
     public function goToCurrentMonth() {

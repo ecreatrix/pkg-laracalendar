@@ -32,7 +32,7 @@
 
             {{-- Events --}}
             <div class="p-2 my-2 d-flex overflow-y-auto">
-                <div class="grid grid-cols-1 grid-flow-row gap-2">
+                <div class="events">
                     @foreach($events as $event)
                         <div
                             @if($dragAndDropEnabled)

@@ -53,6 +53,12 @@ class LivewireCalendarHelpers extends Component {
         return $calendar_day < Carbon::now()->toDateString();
     }
 
+    public static function event_class( $event ) {
+        $classes = ['event', 'event-' . $event['id'], 'bg-white', 'rounded', 'border', 'py-2', 'px-3', 'cursor-pointer'];
+
+        return implode( ' ', $classes );
+    }
+
     public static function month_class( $month ) {
         $calendar_month      = $month->get( 1 )->first()->copy();
         $calendar_month->day = Carbon::now()->format( 'd' );
